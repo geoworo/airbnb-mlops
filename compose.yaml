@@ -1,0 +1,11 @@
+services:
+  train:
+    build: .
+    image: my-app
+    command: ["python", "app/app.py"]
+    volumes:
+      - model-data:/app/models
+    profiles: ["train"]
+
+volumes:
+  model-data:
