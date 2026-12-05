@@ -1,7 +1,6 @@
 import pandas as pd
 import os
 import pickle
-from secretkeys import ACCESS_KEY, KEY_ID
 from botocore.exceptions import BotoCoreError, ClientError
 from pathlib import Path
 import boto3
@@ -13,9 +12,11 @@ from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.ensemble import GradientBoostingRegressor
 
-S3_BUCKET = "mlops26-course-bucket"
-S3_KEY = "prepared/train.csv"
 LOCAL_PATH = Path("data/train.csv")
+KEY_ID = os.getenv('KEY_ID')
+ACCESS_KEY = os.getenv('ACCESS_KEY')
+S3_BUCKET = os.getenv('S3_BUCKET')
+S3_KEY = os.getenv('S3_KEY')
 
 s3 = boto3.client(
     "s3",
