@@ -8,13 +8,6 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import GradientBoostingRegressor
-from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
-
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import api as app_module
