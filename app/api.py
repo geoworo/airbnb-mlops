@@ -3,19 +3,22 @@ from fastapi import FastAPI, HTTPException
 import os
 import pandas as pd
 from pydantic import BaseModel
+from contextlib import asynccontextmanager
 
 MODEL_PATH = os.getenv('MODEL_PATH', '/app/models/model.pkl')
-
-app = FastAPI(title='Airbnb Pricing Prediction')
 model = None
 
-@app.on_event('startup')
-def load_model():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     global model
-    if not os.path.exists(MODEL_PATH):
-        raise RuntimeError(f'Model not found at {MODEL_PATH}')
-    with open(MODEL_PATH, 'rb') as f:
-        model = pickle.load(f)
+    if model is None:
+        if not os.path.exists(MODEL_PATH):
+            raise RuntimeError()
+        with open(MODEL_PATH, 'rb') as f:
+            model = pickle.load(f)
+    yield
+
+app = FastAPI(title='Airbnb Pricing Prediction', lifespan=lifespan)
 
 class ListFeatures(BaseModel):
     latitude: float
