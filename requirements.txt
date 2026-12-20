@@ -4,3 +4,5 @@ numpy==2.3.5
 boto3
 uvicorn[standard]
 fastapi
+httpx2
+pytest
