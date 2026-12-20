@@ -12,11 +12,14 @@ End-to-end проект MLOps для предсказания стоимости
 ├── app/
 │   ├── app.py              -> пайплайн и сохранение модели
 │   └── api.py              -> сервис на основе FastAPI
+│   └── streamlit_app.py    -> стримлит-сервис
 ├── feature/
 │   ├── data.ipynb          -> чтение данных из S3
 │   ├── training.ipynb      -> обучение модели
 │   ├── pipeline.ipynb      -> обертка в пайплайн
 │   ├── model.pkl           -> обученная модель в pickle формате
+│   ├── mlflow.ipynb        -> логирование в mlflow
+│   ├── comparison.ipynb    -> сравнение моделей
 ├── Dockerfile
 ├── Dockerfile.api
 ├── compose.yaml
@@ -37,6 +40,11 @@ End-to-end проект MLOps для предсказания стоимости
 8. Инкорпорация Docker для автоматического чтения данных, обучения и сохранения пайплайна модели в отдельном volume - файл **Dockerfile**.
 9. Разработка сервиса на FastAPI с загрузкой пайплана из volume - **app/api.py**.
 10. Подключение отдельного Dockerfile для API - **Dockerfile.api** и формулирование compose в **compose.yaml**.
+11. Добавление локального логирования MLFlow в файле **feature/mlflow.ipynb**.
+12. Обертка обучения функциями и тестирование функций в pytest: **tests/full_test_py**.
+13. Внедрение CI с помощью github actions и workflow, автоматически запускающим тесты.
+14. Разработка локального Streamlit-сервиса с анализом результатов предсказаний: **app/streamlist_app.py**.
+15. Сравнение нескольких различных моделей с помощью бустрепа в **feature/comparison.ipynb**.
 
 ### Использование:
 
