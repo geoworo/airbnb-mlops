@@ -76,7 +76,7 @@ def build_pipeline():
     
     pipe = Pipeline([
             ('prepare', prep),
-            ('model', GradientBoostingRegressor(random_state=42))
+            ('model', GradientBoostingRegressor(learning_rate=0.05, loss='absolute_error', max_depth=7, n_estimators=100, random_state=42))
         ])
     return pipe
 
